@@ -5,11 +5,22 @@ const path = require('path')
 app.get('/page2', (req,res) => {
     res.sendFile(path.join(__dirname,('index.html')))
 })
+app.use(express.urlencoded())
 app.use(express.static('public'))
 app.get('/process',(req,res) => {
     name= req.query.txt1,
     tell= req.query.txt2,
     res.send(`Hi Myname is ${name} and My phone ${tell}`)
+})
+app.post('/process',(req,res) => {
+    name= req.body.txt1,
+    tell = req.body.txt2,
+    sex= req.body.sex,
+    nation = req.body.nation
+    if(sex === 'male')
+        res.send(`Hi <b> Sir: ${name} your Notion is ${nation} i will call you ${tell}`)
+    else 
+            res.send(`Hi <b> Madam: ${name} your Notion is ${nation} i will call you ${tell}`)
 })
 app.get('/pages', (req,res) => {
     res.sendFile(path.join(__dirname,"form.html"))
