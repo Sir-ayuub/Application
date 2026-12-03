@@ -5,7 +5,7 @@ const path = require('path')
 app.get('/page2', (req,res) => {
     res.sendFile(path.join(__dirname,('index.html')))
 })
-app.use(express.urlencoded())
+app.use(express.json());
 app.use(express.static('public'))
 app.get('/process',(req,res) => {
     name= req.query.txt1,
