@@ -17,6 +17,9 @@ app.get('/pages', (req,res) => {
 app.get('/tests', (req, res) => {
     res.send('Hello boy welcome')
 })
+app.get('/person', (req,res) => {
+    res.sendFile(path.join(__dirname,"person.html"))
+})
 
 app.listen(5000, () => {
     console.log('Server is running 5000')
