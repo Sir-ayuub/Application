@@ -19,6 +19,24 @@ const conn = mysql.createConnection({
 app.get('/people', (req,res) => {
     res.sendFile(path.join(__dirname,'people.html'))
 })
+app.post('/process1',(req,res) => {
+    sql='insert into employee value (null,?,?,?,?)';
+    name=req.body.txt1; tell=req.body.txt2; address=req.body.txt3; email=req.body.txt4
+    conn.query(sql,[name,tell,address,email],(err,result) => {
+        if(err)
+            return `error is ${err}`
+            res.send(result.affectedRows===1 ? 'inserted successfully': 'failed data')
+    })
+    // conn.end()
+})
+app.get('/laodData',(req,res)=> {
+    sql='select * from employee order by emp_no asc limit 10'
+    conn.query(sql,(err,result) => {
+        if(err)
+            return res.json({'msg': `error is ${err}`})
+        res.json(result)
+    })
+})
 app.get('/process',(req,res) => {
     name= req.query.txt1,
     tell= req.query.txt2,
