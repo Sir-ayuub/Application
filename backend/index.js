@@ -1,7 +1,13 @@
+const mysql = require('mysql2')
 const express = require('express')
 const app = express();
 const path = require('path')
-
+const conn = mysql.createConnection({
+    host: "localhost",
+    user: "root",
+    password: "",
+    database: "docol"
+})
 app.get('/page2', (req,res) => {
     res.sendFile(path.join(__dirname,('index.html')))
 })
