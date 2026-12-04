@@ -30,7 +30,7 @@ app.post('/process1',(req,res) => {
     // conn.end()
 })
 app.get('/laodData',(req,res)=> {
-    sql='select * from employee order by emp_no asc limit 10'
+    sql='select emp_no, emp_name from employee order by emp_no asc limit 10'
     conn.query(sql,(err,result) => {
         if(err)
             return res.json({'msg': `error is ${err}`})
