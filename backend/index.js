@@ -1,18 +1,24 @@
 const mysql = require('mysql2')
 const express = require('express')
 const app = express();
+
 const path = require('path')
+
+app.get('/page2', (req,res) => {
+    res.sendFile(path.join(__dirname,('index.html')))
+})
+app.use(express.urlencoded({extended: true}))
+app.use(express.static('public'))
+
 const conn = mysql.createConnection({
     host: "localhost",
     user: "root",
     password: "",
     database: "docol"
 })
-app.get('/page2', (req,res) => {
-    res.sendFile(path.join(__dirname,('index.html')))
+app.get('/people', (req,res) => {
+    res.sendFile(path.join(__dirname,'people.html'))
 })
-app.use(express.urlencoded({extended: true}))
-app.use(express.static('public'))
 app.get('/process',(req,res) => {
     name= req.query.txt1,
     tell= req.query.txt2,
