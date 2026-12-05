@@ -28,6 +28,14 @@ app.post('/process1', (req, res) => {
     })
     // conn.end()
 })
+app.get('/loadData', (req,res) => {
+    sql="select * from address order by add_no asc limit 5"
+    conn.query(sql,(err,result) => {
+        if(err) 
+            return res.json({'msg': `error is ${err.message}`})
+        res.json(result)
+    })
+})
 app.listen(4000, () => {
     console.log('Server is running port 4000')
 })
