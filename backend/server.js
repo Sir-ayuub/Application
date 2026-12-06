@@ -24,7 +24,7 @@ app.post('/process1', (req, res) => {
     conn.query(sql, [village, district, area], (err, result) => {
         if (err)
         return res.status(500).send(err.send)
-        res.send(result.affectedRows === 1 ? 'insert Success' : 'failed')
+        res.send(result.affectedRows === 1 ? 'insert Success' : 'failed data')
     })
     // conn.end()
 })
