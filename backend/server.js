@@ -13,7 +13,7 @@ const conn = mysql.createConnection({
     conn.connect((err) => {
         if(err)
             return `Connection Error ${err.message}`
-        console.log('Connection is successfully')
+        console.log('Connection is successfully!')
     })
 app.get('/address', (req, res) => {
     res.sendFile(path.join(__dirname, 'address.html'))
