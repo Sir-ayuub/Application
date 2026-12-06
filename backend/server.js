@@ -37,5 +37,5 @@ app.get('/loadData', (req,res) => {
     })
 })
 app.listen(4000, () => {
-    console.log('Server is running port 4000')
+    console.log('Server is running port 4000!')
 })
